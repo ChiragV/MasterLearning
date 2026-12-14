@@ -6,16 +6,21 @@ A folder with an open entry here is "in progress", not done.
 
 ## Open entries
 
-### 2026-12-14 — scaffold / model endpoint
-- Blocked: `muse-ember-1.1` endpoint not yet verified callable from the local venv
-  (no `MODEL_BASE_URL`/`MODEL_API_KEY` in `.env` yet).
-- Tried: central provider built with stub off by default; real call fails loudly when unconfigured.
-- Resume: provide base URL + key in `.env`, run the provider check in `shared/llm_provider.py`,
-  then set/confirm `MODEL_PROVIDER=muse-ember-1.1`.
-- Update (test run after `.env` was filled): endpoint reachable at the configured host, but
-  chat, tool-call, and embedding requests all returned **HTTP 401 Unauthorized** — the key is
-  being rejected (wrong/expired key, wrong auth scheme, or wrong model path format).
-  Resume condition: confirm the correct base-URL format + auth header for `muse-ember-1.1`
-  from wherever the key/URL came from, update `.env`, rerun `/tmp/test_provider.py`.
+### 2026-12-14 — embeddings endpoint not offered by Meta Model API
+- Blocked: `POST /embeddings` on `https://api.meta.ai/v1` returns 404. Meta's API reference
+  lists Responses, Chat Completions, Messages, and Models — no embeddings endpoint.
+  Affects: `RAG/` embedding retrieval (L1), `RAGAs/` embedding-based metrics.
+  Keyword retrieval (RAG L0) and all chat/tool features work.
+- Tried: verified live — chat and tool calls return HTTP 200 with `muse-ember-1.1`.
+- Resume: add a local embedding adapter (e.g. sentence-transformers) inside
+  `shared/llm_provider.py` as a second adapter, or wire embeddings when/if the API offers them.
 
 ## Cleared
+
+### 2026-12-14 — model endpoint (cleared same day)
+- Was: no verified endpoint; then HTTP 401s from `graph.facebook.com/v27.0` (wrong host —
+  that is the Graph API, not the Model API).
+- Fix: `MODEL_BASE_URL=https://api.meta.ai/v1` (per Meta docs), bearer key auth already correct.
+- Evidence: chat HTTP 200 ("hello from test"), tool call returned `get_weather {city: Paris}`,
+  and `AI_Tool_calling/tools.py` ran a full real round trip (Tokyo weather answer).
+
