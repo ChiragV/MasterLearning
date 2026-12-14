@@ -12,5 +12,10 @@ A folder with an open entry here is "in progress", not done.
 - Tried: central provider built with stub off by default; real call fails loudly when unconfigured.
 - Resume: provide base URL + key in `.env`, run the provider check in `shared/llm_provider.py`,
   then set/confirm `MODEL_PROVIDER=muse-ember-1.1`.
+- Update (test run after `.env` was filled): endpoint reachable at the configured host, but
+  chat, tool-call, and embedding requests all returned **HTTP 401 Unauthorized** — the key is
+  being rejected (wrong/expired key, wrong auth scheme, or wrong model path format).
+  Resume condition: confirm the correct base-URL format + auth header for `muse-ember-1.1`
+  from wherever the key/URL came from, update `.env`, rerun `/tmp/test_provider.py`.
 
 ## Cleared
