@@ -6,7 +6,7 @@ __pycache__/
 .DS_Store
 *.db
 ladybug_data/
-GraphDB/ladybug_data/
+GraphDB/ladybug_data
 Git/lab_repo/
 Git/lab_wt_test/
 Git/lab_remote.git/
