@@ -6,4 +6,13 @@ __pycache__/
 .DS_Store
 *.db
 ladybug_data/
+GraphDB/ladybug_data/
+Git/lab_repo/
+Git/lab_wt_test/
+Git/lab_remote.git/
+Agent_Harness/steps.jsonl
+Agent_Harness/checkpoint.json
+Playwright/demo_screenshot.png
+GPS_and_Maps/track_plot.png
+GPS_and_Maps/sample_track.gpx
 data/*.db

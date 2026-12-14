@@ -94,6 +94,9 @@ Print `[transport]` line at connect/send/receive in each case.
 - [x] `mcp_server.py` (MCPServer class, SDK v2) + `mcp_client.py` (client class), logged both sides — stdio demo verified end-to-end (initialize, list/call tools, resource, prompt), exit 0.
 - [x] FastAPI door (`fastapi_app.py`): REST at `/rest/*` + MCP streamable-HTTP mounted at `/mcp` — both verified. SDK v2 lessons recorded in code: stderr-only server logging, `streamable_http_path="/"`, explicit `allowed_hosts` for DNS-rebinding protection.
 - [x] `01_mcp_live.ipynb` drives L0 → stdio → FastAPI doors.
-- [ ] WebSocket transport, sampling, elicitation, authentication demos, break-it lab — next pass in this folder.
+- [x] WebSocket transport demo (`ws_demo.py`) — hand-rolled JSON-RPC over one persistent socket, frames printed both sides (labelled teaching build; spec transports are stdio + Streamable HTTP).
+- [x] Sampling + elicitation (`advanced_server.py` / `advanced_client.py`) — server requests client model text and user input mid-tool-call; wiring verified with central `LLM_STUB=on` (labelled `[stub]`, not validation) and scripted demo user for elicitation. Real sampling needs the endpoint (STUCK.md). Note: SDK warns sampling is deprecated in newer spec — elicitation is the durable pattern.
+- [x] Authentication demo (`auth_demo.py`) — bearer gate on both doors: 401 without/with wrong token, 200 with token, REST and MCP initialize.
+- [x] Break-it lab (`break_lab.py`) — malformed bytes, unknown tool (`Unknown tool: ...` result), client-abandoned call; recovery levers named in output.
 
 ---

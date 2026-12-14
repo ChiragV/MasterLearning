@@ -1,0 +1,32 @@
+[
+ {
+  "case_id": "w1",
+  "passed": true,
+  "reason": "contains '18C': True",
+  "output": "18C, light rain"
+ },
+ {
+  "case_id": "w2",
+  "passed": true,
+  "reason": "regex '\\\\d+C, clear': True",
+  "output": "24C, clear"
+ },
+ {
+  "case_id": "w3",
+  "passed": false,
+  "reason": "exact match expected=\"no data for 'Madrid'\"",
+  "output": "no city recognised"
+ },
+ {
+  "case_id": "w4",
+  "passed": false,
+  "reason": "checker unavailable: [provider] MODEL_BASE_URL / MODEL_API_KEY not set in .env. Real output unavailable (see STUCK.md). Set LLM_STUB=on centrally only as a deliberate, recorded choice.",
+  "output": "18C, light rain"
+ },
+ {
+  "case_id": "w5",
+  "passed": false,
+  "reason": "contains 'cloudy': False",
+  "output": ""
+ }
+]
